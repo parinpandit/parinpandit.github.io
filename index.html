@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Parin Pandit | Computer Engineer</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #0a0f1e; color: #e0e6f0; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0d1b2a 0%, #1a2e4a 50%, #0d1b2a 100%);
+    padding: 80px 40px 60px;
+    text-align: center;
+    border-bottom: 2px solid #00c8ff22;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, #00c8ff18 0%, transparent 70%);
+  }
+  .avatar {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #00c8ff, #7c3aed);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.8rem; font-weight: 700;
+    margin: 0 auto 20px;
+    box-shadow: 0 0 30px #00c8ff55;
+    position: relative; z-index: 1;
+  }
+  .hero h1 { font-size: 2.8rem; font-weight: 700; color: #fff; position: relative; z-index: 1; }
+  .hero h1 span { color: #00c8ff; }
+  .hero .tagline { font-size: 1.1rem; color: #8899bb; margin: 10px 0 25px; position: relative; z-index: 1; }
+  .badges { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; position: relative; z-index: 1; }
+  .badge {
+    background: #ffffff10; border: 1px solid #00c8ff44;
+    color: #00c8ff; padding: 6px 16px; border-radius: 20px; font-size: 0.85rem;
+  }
+  .contact-row { margin-top: 24px; display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; z-index: 1; }
+  .contact-row a {
+    color: #aac4e8; text-decoration: none; font-size: 0.9rem;
+    background: #ffffff08; border: 1px solid #ffffff18; padding: 7px 18px; border-radius: 8px;
+    transition: all 0.2s;
+  }
+  .contact-row a:hover { background: #00c8ff22; border-color: #00c8ff66; color: #fff; }
+
+  /* SECTIONS */
+  .section { max-width: 900px; margin: 50px auto; padding: 0 24px; }
+  .section-title {
+    font-size: 1.4rem; font-weight: 700; color: #00c8ff;
+    border-left: 4px solid #00c8ff; padding-left: 14px; margin-bottom: 28px;
+    text-transform: uppercase; letter-spacing: 1px;
+  }
+
+  /* ABOUT */
+  .about-box {
+    background: linear-gradient(135deg, #111d30, #162340);
+    border: 1px solid #00c8ff22; border-radius: 14px; padding: 28px;
+    font-size: 1.05rem; line-height: 1.8; color: #c8d8ee;
+  }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+  .skill-card {
+    background: #111d30; border: 1px solid #1e3a5f; border-radius: 12px;
+    padding: 18px 20px;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .skill-card:hover { transform: translateY(-4px); border-color: #00c8ff66; }
+  .skill-card .skill-cat { font-size: 0.75rem; text-transform: uppercase; color: #00c8ff; letter-spacing: 1px; margin-bottom: 8px; }
+  .skill-card .skill-items { font-size: 0.95rem; color: #cdd8ee; line-height: 1.6; }
+
+  /* EXPERIENCE */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: #1e3a5f; }
+  .tl-item { position: relative; margin-bottom: 34px; }
+  .tl-dot {
+    position: absolute; left: -24px; top: 6px;
+    width: 14px; height: 14px; border-radius: 50%;
+    background: #00c8ff; box-shadow: 0 0 10px #00c8ff88;
+  }
+  .tl-card {
+    background: #111d30; border: 1px solid #1e3a5f; border-radius: 12px; padding: 20px 24px;
+    transition: border-color 0.2s;
+  }
+  .tl-card:hover { border-color: #00c8ff55; }
+  .tl-card .role { font-size: 1.1rem; font-weight: 600; color: #fff; }
+  .tl-card .company { color: #00c8ff; font-size: 0.95rem; margin: 2px 0 6px; }
+  .tl-card .period { font-size: 0.82rem; color: #667799; margin-bottom: 12px; }
+  .tl-card ul { padding-left: 18px; }
+  .tl-card ul li { color: #aabbd0; font-size: 0.93rem; line-height: 1.7; margin-bottom: 4px; }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
+  .proj-card {
+    background: #111d30; border: 1px solid #1e3a5f; border-radius: 14px; padding: 22px;
+    transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  }
+  .proj-card:hover { transform: translateY(-5px); border-color: #7c3aed88; box-shadow: 0 8px 30px #7c3aed22; }
+  .proj-card .proj-icon { font-size: 2rem; margin-bottom: 12px; }
+  .proj-card .proj-name { font-size: 1.05rem; font-weight: 700; color: #fff; margin-bottom: 8px; }
+  .proj-card .proj-desc { font-size: 0.9rem; color: #8899bb; line-height: 1.6; margin-bottom: 14px; }
+  .proj-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .proj-tag { background: #7c3aed22; border: 1px solid #7c3aed55; color: #b794f4; padding: 3px 10px; border-radius: 12px; font-size: 0.78rem; }
+
+  /* EDUCATION */
+  .edu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+  .edu-card {
+    background: #111d30; border: 1px solid #1e3a5f; border-radius: 14px; padding: 22px;
+    border-top: 3px solid #00c8ff;
+  }
+  .edu-card .degree { font-weight: 700; color: #fff; font-size: 1rem; margin-bottom: 4px; }
+  .edu-card .school { color: #00c8ff; font-size: 0.95rem; }
+  .edu-card .period { color: #667799; font-size: 0.85rem; margin: 4px 0 12px; }
+  .edu-card .courses { font-size: 0.85rem; color: #889aaa; line-height: 1.6; }
+
+  /* FOOTER */
+  footer { text-align: center; padding: 40px 20px; color: #445566; font-size: 0.85rem; border-top: 1px solid #1a2e4a; margin-top: 60px; }
+  footer span { color: #00c8ff; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="avatar">PP</div>
+  <h1>Parin <span>Pandit</span></h1>
+  <p class="tagline">Computer Engineer &nbsp;|&nbsp; IT Automation &nbsp;|&nbsp; Embedded Systems &nbsp;|&nbsp; Python Developer</p>
+  <div class="badges">
+    <span class="badge">🎓 B.S. Computer Engineering – UIC</span>
+    <span class="badge">💼 IT Intern @ Cincinnati Insurance</span>
+    <span class="badge">📍 Streamwood, IL</span>
+    <span class="badge">🚀 Open to Work</span>
+  </div>
+  <div class="contact-row">
+    <a href="mailto:parinpandit2000@gmail.com">✉️ parinpandit2000@gmail.com</a>
+    <a href="tel:6305406215">📞 (630) 540-6215</a>
+    <a href="https://linkedin.com/in/parin-pandit-485037193" target="_blank">🔗 LinkedIn</a>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="section">
+  <div class="section-title">About Me</div>
+  <div class="about-box">
+    I'm a Computer Engineering graduate from the University of Illinois at Chicago with hands-on experience in IT Service Management, process automation, and embedded systems. I'm passionate about building efficient, real-world solutions — from autonomous robots that detect and collect litter, to fingerprint-secured door locks and data pipelines that save companies real money. I thrive at the intersection of software and hardware, and I'm actively seeking roles in IT, systems engineering, or software development where I can make an immediate impact.
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="section">
+  <div class="section-title">Technical Skills</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-cat">💻 Languages</div>
+      <div class="skill-items">Python · C · C++</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">🔧 Hardware & Tools</div>
+      <div class="skill-items">Arduino · MATLAB · Cadence · PCB Soldering</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">🖥️ Software</div>
+      <div class="skill-items">Microsoft Office Suite · Power Query · Word Templates</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">⚙️ IT & Automation</div>
+      <div class="skill-items">ITSM · Process Automation · Incident Management · License Auditing</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">🤖 AI / Vision</div>
+      <div class="skill-items">OpenCV · Object Detection · Computer Vision · COCO Dataset</div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-cat">📋 Soft Skills</div>
+      <div class="skill-items">Technical Documentation · Team Leadership · Problem Solving</div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="section">
+  <div class="section-title">Work Experience</div>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="role">IT Service Management Intern</div>
+        <div class="company">The Cincinnati Insurance Companies</div>
+        <div class="period">📅 June 2024 – April 2025 &nbsp;|&nbsp; 🌐 Remote</div>
+        <ul>
+          <li>Audited company-wide software usage and coordinated license removal/reallocation, <strong>saving costs</strong> and optimizing resource allocation.</li>
+          <li>Implemented an <strong>automated solution</strong> to streamline the IT claims process and improve new-hire access request efficiency.</li>
+          <li>Standardized product nomenclature across IT systems, improving data consistency and simplifying product tracking.</li>
+          <li>Built a <strong>Power Query report</strong> to consolidate service requests and support data-driven decision-making.</li>
+          <li>Developed standardized Microsoft Word templates for process documentation, enhancing clarity and IT documentation standards.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-card">
+        <div class="role">Store Manager</div>
+        <div class="company">Subway Restaurants</div>
+        <div class="period">📅 Dec 2020 – Apr 2023 &nbsp;|&nbsp; 📍 Horn Lake, MS</div>
+        <ul>
+          <li>Led daily store operations and team performance, ensuring smooth workflows and exceptional customer service.</li>
+          <li>Managed scheduling, inventory, and staff training, <strong>reducing operational bottlenecks</strong>.</li>
+          <li>Resolved customer complaints and maintained compliance with company standards.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- LITTERBOT CASE STUDY -->
+<div class="section" id="litterbot">
+  <div class="section-title" style="color:#f59e0b;border-left:4px solid #f59e0b;">⭐ Capstone Project Deep Dive</div>
+
+  <!-- Header card -->
+  <div style="background:linear-gradient(135deg,#1a1000,#1a0f00,#0f1e35);border:2px solid #f59e0b55;border-radius:18px;padding:32px;margin-bottom:24px;">
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:16px;">
+      <div style="font-size:3.5rem;">🤖</div>
+      <div>
+        <div style="font-size:1.6rem;font-weight:800;color:#fff;">LitterBot – Autonomous Trash-Collecting Robot</div>
+        <div style="color:#f59e0b;font-size:0.9rem;margin-top:4px;">Team: Circuit Breakers &nbsp;|&nbsp; University of Illinois Chicago &nbsp;|&nbsp; April 2025 &nbsp;|&nbsp; Advisor: Dr. Pranav Bhounsule</div>
+      </div>
+    </div>
+    <p style="color:#b0c4de;font-size:1rem;line-height:1.8;">An autonomous quadrupedal robot designed to detect and collect litter in public outdoor spaces including parks, sidewalks, and grassy areas. Built on a <strong style="color:#f59e0b;">Unitree A1 robotic dog</strong> platform equipped with a robotic arm and depth camera, using AI-powered object detection to autonomously locate and pick up trash via a pick-and-place system.</p>
+  </div>
+
+  <!-- Stats row -->
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-bottom:24px;">
+    <div style="background:#0f1e35;border:1px solid #f59e0b44;border-radius:12px;padding:18px;text-align:center;">
+      <div style="font-size:1.6rem;font-weight:800;color:#f59e0b;">90%</div>
+      <div style="font-size:0.75rem;color:#6b82a0;margin-top:4px;">Target Detection Accuracy</div>
+    </div>
+    <div style="background:#0f1e35;border:1px solid #f59e0b44;border-radius:12px;padding:18px;text-align:center;">
+      <div style="font-size:1.6rem;font-weight:800;color:#f59e0b;">1–2 hrs</div>
+      <div style="font-size:0.75rem;color:#6b82a0;margin-top:4px;">Battery Runtime</div>
+    </div>
+    <div style="background:#0f1e35;border:1px solid #f59e0b44;border-radius:12px;padding:18px;text-align:center;">
+      <div style="font-size:1.6rem;font-weight:800;color:#f59e0b;">$300</div>
+      <div style="font-size:0.75rem;color:#6b82a0;margin-top:4px;">Project Budget</div>
+    </div>
+    <div style="background:#0f1e35;border:1px solid #f59e0b44;border-radius:12px;padding:18px;text-align:center;">
+      <div style="font-size:1.6rem;font-weight:800;color:#f59e0b;">$11B</div>
+      <div style="font-size:0.75rem;color:#6b82a0;margin-top:4px;">Annual Litter Cost (US)</div>
+    </div>
+    <div style="background:#0f1e35;border:1px solid #f59e0b44;border-radius:12px;padding:18px;text-align:center;">
+      <div style="font-size:1.6rem;font-weight:800;color:#f59e0b;">4</div>
+      <div style="font-size:0.75rem;color:#6b82a0;margin-top:4px;">Team Members</div>
+    </div>
+    <div style="background:#0f1e35;border:1px solid #f59e0b44;border-radius:12px;padding:18px;text-align:center;">
+      <div style="font-size:1.6rem;font-weight:800;color:#f59e0b;">3.64</div>
+      <div style="font-size:0.75rem;color:#6b82a0;margin-top:4px;">Design Score (Best of 3)</div>
+    </div>
+  </div>
+
+  <!-- 2-col detail grid -->
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;">
+
+    <div style="background:#0f1e35;border:1px solid #1a2f4a;border-left:3px solid #00d4ff;border-radius:12px;padding:22px;">
+      <div style="color:#00d4ff;font-size:0.78rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">🎯 Problem Statement</div>
+      <p style="color:#8fa8c0;font-size:0.92rem;line-height:1.75;">Littering in public areas costs the U.S. an estimated <strong style="color:#fff;">$11 billion per year</strong> (EPA). Material generation in Chicago alone increased 17% from 2010–2020. Traditional cleaning machines <strong style="color:#fff;">cannot operate on uneven terrain</strong> like parks and grassy areas, leaving cleanup entirely to manual labor. LitterBot addresses this with an all-terrain autonomous solution.</p>
+    </div>
+
+    <div style="background:#0f1e35;border:1px solid #1a2f4a;border-left:3px solid #f59e0b;border-radius:12px;padding:22px;">
+      <div style="color:#f59e0b;font-size:0.78rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">🙋 My Role & Contributions</div>
+      <ul style="color:#8fa8c0;font-size:0.92rem;line-height:1.8;padding-left:18px;">
+        <li>Built the <strong style="color:#fff;">object detection pipeline</strong> using Intel RealSense D435 to extract X, Y, Z 3D coordinates of detected litter</li>
+        <li>Collected & annotated ~100 images per class (bottles, cans, chip wrappers); pivoted to <strong style="color:#fff;">COCO dataset</strong> for efficiency</li>
+        <li>Calibrated <strong style="color:#fff;">Unitree A1 robot</strong> for correct navigation & interaction with detection system</li>
+        <li>Co-designed & cut a <strong style="color:#fff;">custom acrylic mount</strong> to integrate robotic arm + depth camera on A1</li>
+      </ul>
+    </div>
+
+    <div style="background:#0f1e35;border:1px solid #1a2f4a;border-left:3px solid #7c3aed;border-radius:12px;padding:22px;">
+      <div style="color:#b794f4;font-size:0.78rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">⚙️ System Architecture</div>
+      <ul style="color:#8fa8c0;font-size:0.92rem;line-height:1.8;padding-left:18px;">
+        <li><strong style="color:#fff;">Raspberry Pi 5</strong> — central controller running ROS2 Humble via Docker</li>
+        <li><strong style="color:#fff;">YOLOv11n</strong> — object detection node for litter identification</li>
+        <li><strong style="color:#fff;">Intel RealSense D435</strong> — depth camera for 3D (X,Y,Z) coordinate extraction</li>
+        <li><strong style="color:#fff;">Cartesian path planning</strong> — calculates safe robot arm trajectory before pick-and-place</li>
+        <li><strong style="color:#fff;">OpenManipulator-X</strong> — robotic arm controlled via U2D2 board over USB</li>
+      </ul>
+    </div>
+
+    <div style="background:#0f1e35;border:1px solid #1a2f4a;border-left:3px solid #22c55e;border-radius:12px;padding:22px;">
+      <div style="color:#22c55e;font-size:0.78rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">🔄 How It Works</div>
+      <div style="color:#8fa8c0;font-size:0.92rem;line-height:1.8;">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#22c55e;font-weight:700;min-width:22px;">1.</span><span>Camera initializes and <strong style="color:#fff;">continuously scans for litter</strong></span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#22c55e;font-weight:700;min-width:22px;">2.</span><span>YOLOv11n detects trash and <strong style="color:#fff;">extracts 3D coordinates</strong> from depth data</span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#22c55e;font-weight:700;min-width:22px;">3.</span><span>Raspberry Pi <strong style="color:#fff;">calculates robot arm trajectory</strong> (Cartesian path)</span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#22c55e;font-weight:700;min-width:22px;">4.</span><span>Collision check → arm <strong style="color:#fff;">executes pick-and-place</strong> to collect trash</span></div>
+          <div style="display:flex;gap:10px;align-items:flex-start;"><span style="color:#22c55e;font-weight:700;min-width:22px;">5.</span><span>Loop restarts to <strong style="color:#fff;">scan for next piece of litter</strong></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hardware Stack -->
+  <div style="background:#0f1e35;border:1px solid #1a2f4a;border-radius:12px;padding:22px;margin-bottom:18px;">
+    <div style="color:#f59e0b;font-size:0.78rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:14px;">🛠️ Hardware Stack</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;">
+      <div style="background:#1a1000;border:1px solid #f59e0b33;border-radius:10px;padding:12px 16px;">
+        <div style="color:#f59e0b;font-weight:700;font-size:0.92rem;">Unitree A1</div>
+        <div style="color:#6b82a0;font-size:0.8rem;margin-top:2px;">Quadrupedal robot dog · $14,900</div>
+      </div>
+      <div style="background:#1a1000;border:1px solid #f59e0b33;border-radius:10px;padding:12px 16px;">
+        <div style="color:#f59e0b;font-weight:700;font-size:0.92rem;">OpenManipulator-X</div>
+        <div style="color:#6b82a0;font-size:0.8rem;margin-top:2px;">Robotic arm RM-X52-TNM · $1,558</div>
+      </div>
+      <div style="background:#1a1000;border:1px solid #f59e0b33;border-radius:10px;padding:12px 16px;">
+        <div style="color:#f59e0b;font-weight:700;font-size:0.92rem;">Intel RealSense D435</div>
+        <div style="color:#6b82a0;font-size:0.8rem;margin-top:2px;">Depth camera for 3D litter detection</div>
+      </div>
+      <div style="background:#1a1000;border:1px solid #f59e0b33;border-radius:10px;padding:12px 16px;">
+        <div style="color:#f59e0b;font-weight:700;font-size:0.92rem;">Raspberry Pi 5</div>
+        <div style="color:#6b82a0;font-size:0.8rem;margin-top:2px;">Central controller + active cooler</div>
+      </div>
+      <div style="background:#1a1000;border:1px solid #f59e0b33;border-radius:10px;padding:12px 16px;">
+        <div style="color:#f59e0b;font-weight:700;font-size:0.92rem;">Custom Acrylic Mount</div>
+        <div style="color:#6b82a0;font-size:0.8rem;margin-top:2px;">Designed & cut by team for arm + camera</div>
+      </div>
+      <div style="background:#1a1000;border:1px solid #f59e0b33;border-radius:10px;padding:12px 16px;">
+        <div style="color:#f59e0b;font-weight:700;font-size:0.92rem;">DC-DC Buck Converter</div>
+        <div style="color:#6b82a0;font-size:0.8rem;margin-top:2px;">Step-down power regulation</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Key Learnings -->
+  <div style="background:#0f1e35;border:1px solid #1a2f4a;border-radius:12px;padding:22px;margin-bottom:18px;">
+    <div style="color:#00d4ff;font-size:0.78rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">💡 Key Learnings</div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;">
+      <span style="background:#00d4ff12;border:1px solid #00d4ff33;color:#a0d4f0;padding:6px 14px;border-radius:8px;font-size:0.85rem;">YOLOv11n Object Detection</span>
+      <span style="background:#00d4ff12;border:1px solid #00d4ff33;color:#a0d4f0;padding:6px 14px;border-radius:8px;font-size:0.85rem;">ROS2 Humble + Docker</span>
+      <span style="background:#00d4ff12;border:1px solid #00d4ff33;color:#a0d4f0;padding:6px 14px;border-radius:8px;font-size:0.85rem;">3D Depth Camera Integration</span>
+      <span style="background:#00d4ff12;border:1px solid #00d4ff33;color:#a0d4f0;padding:6px 14px;border-radius:8px;font-size:0.85rem;">Cartesian Path Planning</span>
+      <span style="background:#00d4ff12;border:1px solid #00d4ff33;color:#a0d4f0;padding:6px 14px;border-radius:8px;font-size:0.85rem;">Dataset Collection & Annotation</span>
+      <span style="background:#00d4ff12;border:1px solid #00d4ff33;color:#a0d4f0;padding:6px 14px;border-radius:8px;font-size:0.85rem;">Hardware-Software Integration</span>
+      <span style="background:#00d4ff12;border:1px solid #00d4ff33;color:#a0d4f0;padding:6px 14px;border-radius:8px;font-size:0.85rem;">COCO Dataset Transfer Learning</span>
+      <span style="background:#00d4ff12;border:1px solid #00d4ff33;color:#a0d4f0;padding:6px 14px;border-radius:8px;font-size:0.85rem;">SDK Installation & Debugging</span>
+    </div>
+  </div>
+
+  <!-- Tech Tags -->
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <span style="background:#7c3aed22;border:1px solid #7c3aed55;color:#b794f4;padding:5px 14px;border-radius:10px;font-size:0.82rem;">Python</span>
+    <span style="background:#7c3aed22;border:1px solid #7c3aed55;color:#b794f4;padding:5px 14px;border-radius:10px;font-size:0.82rem;">OpenCV</span>
+    <span style="background:#7c3aed22;border:1px solid #7c3aed55;color:#b794f4;padding:5px 14px;border-radius:10px;font-size:0.82rem;">YOLOv11n</span>
+    <span style="background:#7c3aed22;border:1px solid #7c3aed55;color:#b794f4;padding:5px 14px;border-radius:10px;font-size:0.82rem;">ROS2 Humble</span>
+    <span style="background:#7c3aed22;border:1px solid #7c3aed55;color:#b794f4;padding:5px 14px;border-radius:10px;font-size:0.82rem;">Intel RealSense D435</span>
+    <span style="background:#7c3aed22;border:1px solid #7c3aed55;color:#b794f4;padding:5px 14px;border-radius:10px;font-size:0.82rem;">Raspberry Pi 5</span>
+    <span style="background:#7c3aed22;border:1px solid #7c3aed55;color:#b794f4;padding:5px 14px;border-radius:10px;font-size:0.82rem;">Unitree A1</span>
+    <span style="background:#7c3aed22;border:1px solid #7c3aed55;color:#b794f4;padding:5px 14px;border-radius:10px;font-size:0.82rem;">OpenManipulator-X</span>
+    <span style="background:#7c3aed22;border:1px solid #7c3aed55;color:#b794f4;padding:5px 14px;border-radius:10px;font-size:0.82rem;">COCO Dataset</span>
+    <span style="background:#7c3aed22;border:1px solid #7c3aed55;color:#b794f4;padding:5px 14px;border-radius:10px;font-size:0.82rem;">Docker</span>
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div class="section" id="projects">
+  <div class="section-title">Other Projects</div>
+  <div class="projects-grid">
+
+    <!-- FINGERPRINT FULL CARD -->
+    <div class="proj-card" style="grid-column:1/-1;border-color:#00d4ff44;border-top:3px solid #00d4ff;">
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px;">
+        <div style="font-size:3rem;">🔐</div>
+        <div>
+          <div class="proj-name" style="font-size:1.3rem;">Fingerprint Sensor Door Lock System</div>
+          <div style="color:#00d4ff;font-size:0.82rem;margin-top:4px;font-family:monospace;">Embedded Systems Project · University of Memphis · Arduino + Biometrics · Budget: $60</div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px;margin-bottom:20px;">
+        <div style="background:#00d4ff0a;border:1px solid #00d4ff33;border-radius:10px;padding:14px;text-align:center;">
+          <div style="font-size:1.5rem;font-weight:800;color:#00d4ff;">100%</div>
+          <div style="font-size:0.74rem;color:#6b82a0;margin-top:3px;">Testing Accuracy</div>
+        </div>
+        <div style="background:#00d4ff0a;border:1px solid #00d4ff33;border-radius:10px;padding:14px;text-align:center;">
+          <div style="font-size:1.5rem;font-weight:800;color:#00d4ff;">$60</div>
+          <div style="font-size:0.74rem;color:#6b82a0;margin-top:3px;">Total Project Cost</div>
+        </div>
+        <div style="background:#00d4ff0a;border:1px solid #00d4ff33;border-radius:10px;padding:14px;text-align:center;">
+          <div style="font-size:1.5rem;font-weight:800;color:#00d4ff;">127</div>
+          <div style="font-size:0.74rem;color:#6b82a0;margin-top:3px;">Max Stored Fingerprints</div>
+        </div>
+        <div style="background:#00d4ff0a;border:1px solid #00d4ff33;border-radius:10px;padding:14px;text-align:center;">
+          <div style="font-size:1.5rem;font-weight:800;color:#00d4ff;">&lt;1s</div>
+          <div style="font-size:0.74km;color:#6b82a0;margin-top:3px;">Recognition Speed</div>
+        </div>
+      </div>
+
+      <!-- 2-col grid -->
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+
+        <div style="background:#050b14;border:1px solid #1a2f4a;border-left:3px solid #00d4ff;border-radius:10px;padding:18px;">
+          <div style="color:#00d4ff;font-size:0.75rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;">📌 Project Definition</div>
+          <p style="color:#8fa8c0;font-size:0.9rem;line-height:1.75;">A biometric door locking system that captures fingerprint ridge patterns, matches them against stored data using an algorithm, and controls a solenoid lock. The sensor analyzes <strong style="color:#e2eaf6;">arch, loop, and whorl patterns</strong> including ridge endings, bifurcations, and dot ridges for unique individual identification.</p>
+        </div>
+
+        <div style="background:#050b14;border:1px solid #1a2f4a;border-left:3px solid #22c55e;border-radius:10px;padding:18px;">
+          <div style="color:#22c55e;font-size:0.75rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;">🔄 How It Works</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;gap:10px;"><span style="color:#22c55e;font-weight:700;min-width:20px;">1.</span><span style="color:#8fa8c0;font-size:0.88rem;">Finger placed on <strong style="color:#fff;">AS608 optical sensor</strong></span></div>
+            <div style="display:flex;gap:10px;"><span style="color:#22c55e;font-weight:700;min-width:20px;">2.</span><span style="color:#8fa8c0;font-size:0.88rem;">Sensor captures ridge pattern image</span></div>
+            <div style="display:flex;gap:10px;"><span style="color:#22c55e;font-weight:700;min-width:20px;">3.</span><span style="color:#8fa8c0;font-size:0.88rem;"><strong style="color:#fff;">Arduino Uno</strong> runs matching algorithm against stored templates</span></div>
+            <div style="display:flex;gap:10px;"><span style="color:#22c55e;font-weight:700;min-width:20px;">4.</span><span style="color:#8fa8c0;font-size:0.88rem;">Match found → <strong style="color:#fff;">relay module triggers solenoid lock</strong> to unlock</span></div>
+            <div style="display:flex;gap:10px;"><span style="color:#22c55e;font-weight:700;min-width:20px;">5.</span><span style="color:#8fa8c0;font-size:0.88rem;">No match → lock stays engaged, <strong style="color:#fff;">access denied</strong></span></div>
+          </div>
+        </div>
+
+        <div style="background:#050b14;border:1px solid #1a2f4a;border-left:3px solid #7c3aed;border-radius:10px;padding:18px;">
+          <div style="color:#b794f4;font-size:0.75rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;">🛠️ Components Used</div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px;">
+            <span style="background:#7c3aed18;border:1px solid #7c3aed44;color:#b794f4;padding:4px 12px;border-radius:8px;font-size:0.82rem;">Arduino Uno</span>
+            <span style="background:#7c3aed18;border:1px solid #7c3aed44;color:#b794f4;padding:4px 12px;border-radius:8px;font-size:0.82rem;">AS608 Fingerprint Sensor</span>
+            <span style="background:#7c3aed18;border:1px solid #7c3aed44;color:#b794f4;padding:4px 12px;border-radius:8px;font-size:0.82rem;">Solenoid Lock</span>
+            <span style="background:#7c3aed18;border:1px solid #7c3aed44;color:#b794f4;padding:4px 12px;border-radius:8px;font-size:0.82rem;">Relay Module</span>
+            <span style="background:#7c3aed18;border:1px solid #7c3aed44;color:#b794f4;padding:4px 12px;border-radius:8px;font-size:0.82rem;">Power Supply</span>
+            <span style="background:#7c3aed18;border:1px solid #7c3aed44;color:#b794f4;padding:4px 12px;border-radius:8px;font-size:0.82rem;">Jumper Wires</span>
+          </div>
+        </div>
+
+        <div style="background:#050b14;border:1px solid #1a2f4a;border-left:3px solid #f59e0b;border-radius:10px;padding:18px;">
+          <div style="color:#f59e0b;font-size:0.75rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:10px;">✅ Key Features & Advantages</div>
+          <ul style="color:#8fa8c0;font-size:0.88rem;line-height:1.8;padding-left:16px;">
+            <li><strong style="color:#fff;">High accuracy</strong> — each fingerprint is biologically unique</li>
+            <li><strong style="color:#fff;">Secure enrollment</strong> — only authorized fingerprints stored</li>
+            <li>Difficult to forge — no physical key or PIN needed</li>
+            <li>Applicable to <strong style="color:#fff;">door security, attendance systems, forensics</strong></li>
+            <li>Achieved <strong style="color:#fff;">100% accuracy</strong> in all test cases</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Applications -->
+      <div style="background:#050b14;border:1px solid #1a2f4a;border-radius:10px;padding:18px;margin-bottom:16px;">
+        <div style="color:#00d4ff;font-size:0.75rem;text-transform:uppercase;letter-spacing:2px;margin-bottom:12px;">🌐 Real-World Applications</div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;">
+          <span style="background:#00d4ff0d;border:1px solid #00d4ff33;color:#a0d4f0;padding:5px 14px;border-radius:8px;font-size:0.83rem;">🚪 Door Security Systems</span>
+          <span style="background:#00d4ff0d;border:1px solid #00d4ff33;color:#a0d4f0;padding:5px 14px;border-radius:8px;font-size:0.83rem;">🏢 Attendance Systems</span>
+          <span style="background:#00d4ff0d;border:1px solid #00d4ff33;color:#a0d4f0;padding:5px 14px;border-radius:8px;font-size:0.83rem;">🔍 Forensics & Crime Investigation</span>
+          <span style="background:#00d4ff0d;border:1px solid #00d4ff33;color:#a0d4f0;padding:5px 14px;border-radius:8px;font-size:0.83rem;">🪪 Personal Identification</span>
+          <span style="background:#00d4ff0d;border:1px solid #00d4ff33;color:#a0d4f0;padding:5px 14px;border-radius:8px;font-size:0.83rem;">🏦 Bank Account Security</span>
+          <span style="background:#00d4ff0d;border:1px solid #00d4ff33;color:#a0d4f0;padding:5px 14px;border-radius:8px;font-size:0.83rem;">🚗 Fingerprint-Based Driving License</span>
+        </div>
+      </div>
+
+      <!-- Tech tags -->
+      <div style="display:flex;flex-wrap:wrap;gap:7px;">
+        <span style="background:#7c3aed22;border:1px solid #7c3aed55;color:#b794f4;padding:4px 12px;border-radius:10px;font-size:0.8rem;">Arduino Uno</span>
+        <span style="background:#7c3aed22;border:1px solid #7c3aed55;color:#b794f4;padding:4px 12px;border-radius:10px;font-size:0.8rem;">Embedded C</span>
+        <span style="background:#7c3aed22;border:1px solid #7c3aed55;color:#b794f4;padding:4px 12px;border-radius:10px;font-size:0.8rem;">Biometrics</span>
+        <span style="background:#7c3aed22;border:1px solid #7c3aed55;color:#b794f4;padding:4px 12px;border-radius:10px;font-size:0.8rem;">AS608 Sensor</span>
+        <span style="background:#7c3aed22;border:1px solid #7c3aed55;color:#b794f4;padding:4px 12px;border-radius:10px;font-size:0.8rem;">Solenoid Lock</span>
+        <span style="background:#7c3aed22;border:1px solid #7c3aed55;color:#b794f4;padding:4px 12px;border-radius:10px;font-size:0.8rem;">Relay Module</span>
+        <span style="background:#7c3aed22;border:1px solid #7c3aed55;color:#b794f4;padding:4px 12px;border-radius:10px;font-size:0.8rem;">Hardware Design</span>
+        <span style="background:#7c3aed22;border:1px solid #7c3aed55;color:#b794f4;padding:4px 12px;border-radius:10px;font-size:0.8rem;">Serial Communication</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-icon">👁️</div>
+      <div class="proj-name">Real-Time Object Detection System</div>
+      <div class="proj-desc">Designed an end-to-end object detection pipeline using OpenCV and MATLAB for real-time image processing and classification.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Python</span>
+        <span class="proj-tag">OpenCV</span>
+        <span class="proj-tag">MATLAB</span>
+        <span class="proj-tag">Computer Vision</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-icon">⚡</div>
+      <div class="proj-name">Regulated Power Supply</div>
+      <div class="proj-desc">Assembled, soldered, and debugged a complete PCB-based regulated power supply. Demonstrated proficiency in component placement, soldering, and collaborative hardware debugging.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">PCB</span>
+        <span class="proj-tag">Soldering</span>
+        <span class="proj-tag">Electronics</span>
+        <span class="proj-tag">Hardware</span>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-icon">🧾</div>
+      <div class="proj-name">Subscription Refund Calculator</div>
+      <div class="proj-desc">Built a Python script with input validation, conditionals, and user-friendly error handling to accurately calculate pro-rated subscription refunds based on days elapsed.</div>
+      <div class="proj-tags">
+        <span class="proj-tag">Python</span>
+        <span class="proj-tag">Logic</span>
+        <span class="proj-tag">CLI App</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<div class="section">
+  <div class="section-title">Education</div>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="degree">B.S. Computer Engineering</div>
+      <div class="school">🏛️ University of Illinois at Chicago</div>
+      <div class="period">📅 Aug 2023 – May 2025 &nbsp;|&nbsp; Chicago, IL</div>
+      <div class="courses">Capstone: LitterBot Autonomous Robot · Advanced embedded systems & computer engineering</div>
+    </div>
+    <div class="edu-card">
+      <div class="degree">B.S. Computer Engineering (Transfer)</div>
+      <div class="school">🏛️ University of Memphis</div>
+      <div class="period">📅 Aug 2021 – May 2023 &nbsp;|&nbsp; Memphis, TN</div>
+      <div class="courses">Data Structures · Algorithms · OS · Computer Networks · Software Engineering · Database Management · Digital & Embedded Systems</div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  Built with ❤️ by <span>Parin Pandit</span> &nbsp;|&nbsp; parinpandit2000@gmail.com &nbsp;|&nbsp; Streamwood, IL
+</footer>
+
+</body>
+</html>
